@@ -386,7 +386,7 @@ class SnapchatAds:
             if last_dttm < start_window:
                 start_window = last_dttm
             # Set end window
-            end_window = start_window + timedelta(days=date_window_size)
+            end_window = min(start_window + timedelta(days=date_window_size), now_datetime)
 
         else:
             start_window = last_dttm
@@ -616,7 +616,7 @@ class SnapchatAds:
                             time_extracted=time_extracted,
                             bookmark_field=bookmark_field,
                             max_bookmark_value=max_bookmark_value,
-                            last_datetime=last_datetime)
+                            last_datetime=strftime(start_window) if bookmark_query_field_from else last_datetime)
                         LOGGER.info('Stream {}, batch processed {} records'.format(
                             stream_name, record_count))
                     # Loop thru parent batch records for each children objects (if should stream)
